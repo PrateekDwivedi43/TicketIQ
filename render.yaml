@@ -1,0 +1,13 @@
+# Render Blueprint for the free native Python runtime (no Docker).
+services:
+  - type: web
+    name: ticketiq
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python serve.py
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: TICKETIQ_PUBLIC_DEMO
+        value: "1"

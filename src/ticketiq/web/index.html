@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TicketIQ: support and incident triage</title>
+  <meta name="description" content="CPU-only ticket classification, similar-ticket search and explanations, with honest evaluation.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#overview"><img src="/static/favicon.svg" alt="" width="28" height="28"> TicketIQ</a>
+      <nav id="nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#triage">Triage</a>
+        <a href="#search">Search</a>
+        <a href="#tickets" data-private>Tickets</a>
+        <a href="#models">Models</a>
+        <a href="#monitoring" data-private>Monitoring</a>
+        <a href="#about">Limitations</a>
+      </nav>
+      <span id="status" class="status" role="status">Connecting…</span>
+    </div>
+  </header>
+  <div id="demo-banner" class="banner" hidden>
+    <div class="wrap">Public demo: nothing you type is stored. Do not paste real or personal data.</div>
+  </div>
+  <main id="view" class="wrap" tabindex="-1"></main>
+  <noscript><p class="wrap">This app needs JavaScript. The API is documented at /docs.</p></noscript>
+  <footer class="wrap foot">
+    <p>A learning and portfolio project, not production-ready. <a href="/docs">API documentation</a></p>
+    <p>Data: <a href="https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets" rel="noreferrer">Tobi-Bueck/customer-support-tickets</a>
+      (synthetic, CC BY-NC 4.0, non-commercial) and <a href="https://github.com/av9ash/gitbugs" rel="noreferrer">GitBugs</a>
+      Apache issues (CC BY 4.0). Dataset text shown here has been cleaned, with email addresses masked.</p>
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

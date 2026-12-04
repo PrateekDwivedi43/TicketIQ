@@ -1,0 +1,74 @@
+{
+  "stage": "final",
+  "settings": {
+    "model": "logistic_regression",
+    "params": {
+      "C": 3.0,
+      "class_weight": "balanced"
+    },
+    "tfidf": {
+      "min_df": 1
+    },
+    "calibration": "none",
+    "text_column": "text",
+    "seed": 42
+  },
+  "data_sha256": "c22bb7d1c2fa8db33b451c9f4532fbd77517bc393d39cf10a2c5ba63cac9052b",
+  "track": "support",
+  "show_confidence": true,
+  "test": {
+    "accuracy": 0.38041733547351525,
+    "macro_f1": 0.3332523874765469,
+    "weighted_f1": 0.3775890955225053,
+    "macro_f1_ci95": [
+      0.3007981962767891,
+      0.3604924795437761
+    ]
+  },
+  "reference": {
+    "label_share": {
+      "Technical Support": 0.2921248669741043,
+      "Product Support": 0.19137992195814119,
+      "Customer Service": 0.14677190493082654,
+      "IT Support": 0.11821567931890742,
+      "Billing and Payments": 0.09258602341255764,
+      "Returns and Exchanges": 0.048598793898545586,
+      "Service Outages and Maintenance": 0.043011706278822275,
+      "Sales and Pre-Sales": 0.03192621496984746,
+      "Human Resources": 0.020308620078041857,
+      "General Inquiry": 0.015076268180205746
+    },
+    "predicted_share": {
+      "Technical Support": 0.28610354223433243,
+      "Product Support": 0.17827948618139353,
+      "Customer Service": 0.1771117166212534,
+      "IT Support": 0.11599844297391981,
+      "Billing and Payments": 0.1082133125729856,
+      "Returns and Exchanges": 0.04242896068509148,
+      "Service Outages and Maintenance": 0.03697936940443752,
+      "Sales and Pre-Sales": 0.035811599844297395,
+      "Human Resources": 0.01012066952121448,
+      "General Inquiry": 0.008952899961074349
+    },
+    "words_quantiles": [
+      20.0,
+      31.0,
+      41.0,
+      51.0,
+      61.0,
+      72.0,
+      79.0,
+      85.0,
+      91.0
+    ]
+  },
+  "task": "queue",
+  "version": "fedefbd392b8",
+  "created_at": "2026-12-04T14:25:44+00:00",
+  "model_sha256": "005b37adb1c6c1c57c9ed5d9224ad8051d06b6a9d600210f09c8a484c67d23ee",
+  "libraries": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  }
+}

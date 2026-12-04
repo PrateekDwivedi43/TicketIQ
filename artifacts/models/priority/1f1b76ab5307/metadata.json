@@ -1,0 +1,60 @@
+{
+  "stage": "final",
+  "settings": {
+    "model": "logistic_regression",
+    "params": {
+      "C": 0.3,
+      "class_weight": "balanced"
+    },
+    "tfidf": {
+      "min_df": 1
+    },
+    "calibration": "none",
+    "text_column": "text",
+    "seed": 42
+  },
+  "data_sha256": "c22bb7d1c2fa8db33b451c9f4532fbd77517bc393d39cf10a2c5ba63cac9052b",
+  "track": "support",
+  "show_confidence": true,
+  "test": {
+    "accuracy": 0.42897271268057785,
+    "macro_f1": 0.41376663751931053,
+    "weighted_f1": 0.43022997736758234,
+    "macro_f1_ci95": [
+      0.3851088490974237,
+      0.4395795205308967
+    ]
+  },
+  "reference": {
+    "label_share": {
+      "medium": 0.4048421426037602,
+      "high": 0.391273501241575,
+      "low": 0.20388435615466477
+    },
+    "predicted_share": {
+      "medium": 0.402491241728299,
+      "high": 0.3608407940833009,
+      "low": 0.23666796418840017
+    },
+    "words_quantiles": [
+      20.0,
+      31.0,
+      41.0,
+      51.0,
+      61.0,
+      72.0,
+      79.0,
+      85.0,
+      91.0
+    ]
+  },
+  "task": "priority",
+  "version": "1f1b76ab5307",
+  "created_at": "2026-12-04T14:35:24+00:00",
+  "model_sha256": "46d4e9cd0bf7289dd962850493710c646ac36e46bdd7f0d5ec3d58b6d01403db",
+  "libraries": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  }
+}

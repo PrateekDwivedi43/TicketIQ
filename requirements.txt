@@ -1,0 +1,15 @@
+# Pinned to the versions the artifacts were produced with (see requirements.lock.txt).
+# Joblib artifacts must be loaded with the same scikit-learn, numpy, scipy and pandas.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.3
+threadpoolctl==3.6.0
+tomli==2.4.1
+nltk==3.9.4
+fastapi==0.115.8
+pydantic==2.13.4
+sqlalchemy==2.0.50
+uvicorn==0.34.0
+psycopg[binary]==3.3.6

@@ -1,0 +1,60 @@
+{
+  "stage": "final",
+  "settings": {
+    "model": "logistic_regression",
+    "params": {
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    "tfidf": {},
+    "calibration": "none",
+    "text_column": "text",
+    "seed": 42
+  },
+  "data_sha256": "c22bb7d1c2fa8db33b451c9f4532fbd77517bc393d39cf10a2c5ba63cac9052b",
+  "track": "support",
+  "show_confidence": false,
+  "test": {
+    "accuracy": 0.7941412520064205,
+    "macro_f1": 0.8076521295924697,
+    "weighted_f1": 0.799422853574259,
+    "macro_f1_ci95": [
+      0.7894595396835822,
+      0.8271915156420377
+    ]
+  },
+  "reference": {
+    "label_share": {
+      "Incident": 0.4045760908123448,
+      "Request": 0.2780241220290883,
+      "Problem": 0.213905640297978,
+      "Change": 0.10349414686058886
+    },
+    "predicted_share": {
+      "Incident": 0.3709614636045154,
+      "Request": 0.30829116387699496,
+      "Problem": 0.21720513818606463,
+      "Change": 0.10354223433242507
+    },
+    "words_quantiles": [
+      20.0,
+      31.0,
+      41.0,
+      51.0,
+      61.0,
+      72.0,
+      79.0,
+      85.0,
+      91.0
+    ]
+  },
+  "task": "type",
+  "version": "1c432f6396ab",
+  "created_at": "2026-12-04T14:30:41+00:00",
+  "model_sha256": "5cf32fab39f392045d0359ef5349df92e71227a3d66d9a03e1f12e7bee5a7912",
+  "libraries": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  }
+}

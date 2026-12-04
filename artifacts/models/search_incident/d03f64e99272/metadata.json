@@ -1,0 +1,16 @@
+{
+  "stage": "final",
+  "settings": {
+    "method": "tfidf | title3_body300"
+  },
+  "data_sha256": "6ca7d666d840e30ab046a8edd23af4e48568f45c809044748e607c32d6c50e4d",
+  "task": "search_incident",
+  "version": "d03f64e99272",
+  "created_at": "2026-12-04T14:53:36+00:00",
+  "model_sha256": "0e875d95d1acf01a5987a6395345aeecedd5f8b5b8297d8df969b94bf1b77274",
+  "libraries": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  }
+}
