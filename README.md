@@ -6,6 +6,9 @@ and duplicate search, explanations and monitoring, on CPU.
 **A learning and portfolio project, not production-ready.** Support models are trained on
 synthetic data and most are weak. There is no authentication.
 
+**Live demo:** https://ticketiq-y9nl.onrender.com/ (free hosting: the first visit after a quiet spell takes about a
+minute; nothing you type is stored).
+
 ![Overview page](docs/screenshots/overview.png)
 
 A web app served by the API itself: triage with word-level explanations, duplicate search,
@@ -77,7 +80,9 @@ API docs: http://127.0.0.1:8000/docs. If PowerShell refuses to run the script:
 | `GET /evaluation`, `GET /models` | Offline results |
 | `GET /stats`, `GET /monitoring`, `GET /health`, `GET /config` | Operations |
 
-SQLite is used unless `TICKETIQ_DATABASE_URL` is set (see `.env.example`).
+SQLite is used unless `TICKETIQ_DATABASE_URL` is set, in the environment or in `.env` (read by
+`run.ps1`). To use Supabase, see [docs/supabase.md](docs/supabase.md). Schema changes are
+Alembic migrations, applied automatically.
 
 An optional Streamlit operations view still works:
 `.\.venv-dashboard\Scripts\python.exe -m streamlit run dashboard/app.py`.
@@ -90,8 +95,9 @@ python scripts/build_release.py       # writes dist/ticketiq-release
 
 The folder is self-contained (code, models, indexes, pinned requirements, `render.yaml`) and
 starts with `python serve.py` in public demo mode. It was verified in a clean Python 3.10
-environment on Linux: same predictions as on Windows, about 0.4 GB memory. It has **not** been
-published to any host yet. Steps are in [deploy/README.md](deploy/README.md).
+environment on Linux: same predictions as on Windows, about 0.4 GB memory. The live demo is
+deployed on Render from the `render` branch, which holds this folder. See
+[deploy/README.md](deploy/README.md).
 
 The support data is **non-commercial** (CC BY-NC 4.0), so a public deployment must be too.
 

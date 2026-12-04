@@ -44,7 +44,9 @@ Web app   --HTTP--> FastAPI --> ModelService (loaded once)
 | Sparse matrices for search | 33k documents fit in memory | Index is rebuilt, not updated |
 | Web app served by the API, no framework | One process, nothing to build, same origin | Hand-written components |
 | Release folder instead of containers | Runs on a Python host; owner does not want Docker | Host must offer the pinned Python and wheels |
-| `create_all` instead of migrations | First schema | Schema changes need Alembic |
+| Alembic migrations, applied on first use | Data survives schema changes | Every change needs a migration |
+| Row level security with no policies | Supabase's web API exposes `public` tables | New tables must enable it (tested) |
+| Server starts without the database | A paused free database must not take the demo down | Failures appear per request and in `/health` |
 
 ## Explainability
 

@@ -1,8 +1,20 @@
 """Runtime settings from environment variables (see `.env.example`)."""
 
 import os
+from collections.abc import MutableMapping
 from dataclasses import dataclass
 from pathlib import Path
+
+
+def load_env_file(path: Path, environ: MutableMapping[str, str]) -> None:
+    """Add `NAME=value` lines from `path`. Variables already set are kept."""
+    if not path.is_file():
+        return
+    for line in path.read_text("utf-8-sig").splitlines():
+        name, separator, value = line.partition("=")
+        name = name.strip()
+        if separator and name.isidentifier():
+            environ.setdefault(name, value.strip().strip("\"'"))
 
 
 @dataclass(frozen=True)

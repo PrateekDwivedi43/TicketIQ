@@ -15,6 +15,15 @@ if (-not (Test-Path "artifacts\models\queue\latest.json")) {
     Write-Error "No trained models. Run the training commands in README.md first."
 }
 
+# Settings such as the database address live in .env, which Git ignores.
+if (Test-Path ".env") {
+    foreach ($line in Get-Content ".env") {
+        if ($line -match '^\s*([A-Za-z_]\w*)\s*=\s*(.*?)\s*$' -and -not (Test-Path "env:$($Matches[1])")) {
+            Set-Item "env:$($Matches[1])" $Matches[2].Trim('"', "'")
+        }
+    }
+}
+
 $env:TICKETIQ_PUBLIC_DEMO = if ($Demo) { "1" } else { "0" }
 if (-not $env:OMP_NUM_THREADS) { $env:OMP_NUM_THREADS = "2" }
 if (-not $env:OPENBLAS_NUM_THREADS) { $env:OPENBLAS_NUM_THREADS = "2" }

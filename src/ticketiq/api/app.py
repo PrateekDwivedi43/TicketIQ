@@ -15,7 +15,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
@@ -24,7 +24,8 @@ from ticketiq.api.guards import RateLimiter, add_guards
 from ticketiq.api.schemas import FeedbackIn, SearchIn, TicketIn, TicketOut
 from ticketiq.core.logging import configure_logging
 from ticketiq.core.settings import Settings
-from ticketiq.database.models import Feedback, Prediction, Ticket, make_engine
+from ticketiq.database.engine import Database
+from ticketiq.database.models import Feedback, Prediction, Ticket
 from ticketiq.inference.service import ModelService
 from ticketiq.models.specs import TASKS
 from ticketiq.monitoring.report import monitoring_report
@@ -41,7 +42,10 @@ def create_app(settings: Settings | None = None, service: ModelService | None = 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         configure_logging()
-        app.state.engine = make_engine(settings.database_url, settings.libpq_dir)
+        app.state.database = Database(settings.database_url, settings.libpq_dir)
+        # The public demo stores nothing, so it needs no database at all.
+        if not settings.public_demo:
+            app.state.database.available()
         app.state.service = service
         if service is None:
             try:
@@ -51,7 +55,7 @@ def create_app(settings: Settings | None = None, service: ModelService | None = 
                 # Serve /health with a clear status instead of crashing at start-up.
                 logger.exception("models could not be loaded")
         yield
-        app.state.engine.dispose()
+        app.state.database.dispose()
 
     app = FastAPI(title="TicketIQ", version="0.1.0", lifespan=lifespan)
     add_guards(app)
@@ -76,7 +80,8 @@ def create_app(settings: Settings | None = None, service: ModelService | None = 
         return request.app.state.service
 
     def session(request: Request):
-        with Session(request.app.state.engine) as db:
+        request.app.state.database.ensure_ready()
+        with Session(request.app.state.database.engine) as db:
             yield db
 
     Service = Annotated[ModelService, Depends(models)]
@@ -109,10 +114,19 @@ def create_app(settings: Settings | None = None, service: ModelService | None = 
         return load_evaluation(settings.artifacts_dir)
 
     @app.get("/health")
-    def health(request: Request, db: Db) -> dict:
-        db.execute(text("SELECT 1"))
+    def health(request: Request) -> dict:
+        """Always 200 while the server runs, so a host does not restart it for a paused database."""
         loaded = request.app.state.service is not None
-        return {"status": "ok" if loaded else "degraded", "models_loaded": loaded}
+        if settings.public_demo:
+            database = "not used"
+        else:
+            database = "ok" if request.app.state.database.available() else "unavailable"
+        healthy = loaded and database != "unavailable"
+        return {
+            "status": "ok" if healthy else "degraded",
+            "models_loaded": loaded,
+            "database": database,
+        }
 
     @app.get("/models")
     def list_models(service: Service) -> list[dict]:

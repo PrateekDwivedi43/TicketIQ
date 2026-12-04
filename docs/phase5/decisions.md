@@ -8,7 +8,8 @@
 | Web app in headless Edge: light, dark, 390 px wide, demo mode | Inspected by screenshot; no console errors |
 | `run.ps1` starts the app | Passed |
 | Release folder in a clean Linux environment (WSL, Python 3.10) | Passed: same predictions as Windows, 412 MB peak, ready in about 10 s |
-| Release on a real host | **Not verified**: nothing has been published |
+| Live demo on Render (2026-12-05) | Passed: models loaded, private endpoints 403, same predictions as the laptop, no console errors at 1280 and 390 px |
+| Live demo: cold start, memory on the host, rate limit, concurrent load | **Not verified** |
 | Latency p95 <= 200 ms | Met: see [benchmark.md](benchmark.md) |
 | API memory <= 1 GB | Met |
 | Same seed and data give the same validation scores | Exact for all four models |

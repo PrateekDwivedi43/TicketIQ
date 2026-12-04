@@ -1,6 +1,6 @@
 # TicketIQ progress
 
-**Current phase:** 8, complete apart from publishing, which needs the owner.
+**Current phase:** 8 complete. Live demo: https://ticketiq-y9nl.onrender.com/
 
 - [x] **0 Research and planning** (approved 2026-12-04)
 - [x] **1 Data engineering**
@@ -10,15 +10,29 @@
 - [x] **5 Backend**: verified on SQLite and PostgreSQL 18.6
 - [x] **6 Frontend**: web app served by the API; Streamlit view kept as optional
 - [x] **7 ML operations**
-- [ ] **8 Testing and deployment**
+- [x] **8 Testing and deployment**
   - [x] Unit, integration and API tests; benchmarks; documentation; screenshots
   - [x] Docker-free launcher (`run.ps1`) and release folder, verified on Linux
-  - [ ] Publish the demo to a host and check it there
+  - [x] Published on Render from the `render` branch and checked there
+
+## Version 2: accounts and Experiment Lab (approved 2026-12-05)
+
+Decisions: GitHub sign-in; CSV text classification only; training runs on a worker on the
+owner's laptop, designed to move to a paid worker later.
+
+- [ ] **Step 1** CI, migrations, Supabase database
+  - [x] Alembic migrations, row level security, start-up without a database
+  - [x] CI workflow, rehearsed on clean Linux
+  - [ ] CI green on GitHub (needs a push)
+  - [x] Owner's Supabase project connected: schema 0002, row level security on (2026-12-05)
+  - [ ] A saved ticket survives a restart
+- [ ] **Step 2** Sign-in and per-user data
+- [ ] **Step 3** Experiment Lab: upload, leakage check, train, compare, delete
+- [ ] **Step 4** Load test, architecture diagram, resume bullets
 
 ## Needs the owner
 
-1. Choose a host and account for the public demo (prepared for Render), and accept that the
-   support data is non-commercial.
+1. Keep the demo non-commercial (support data license).
 2. Label `data/annotation/sentiment.csv` (200 rows: positive/neutral/negative).
 3. Label `data/annotation/duplicate_audit.csv` (`is_duplicate`: yes/no).
 4. Optional: approve a PyTorch + all-MiniLM-L6-v2 download for semantic search.

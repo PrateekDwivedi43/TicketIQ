@@ -10,10 +10,12 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 from model_data import write_processed
+from sqlalchemy import text
 
 from ticketiq.api.app import create_app
 from ticketiq.core.settings import Settings
-from ticketiq.database.models import Base, make_engine
+from ticketiq.database.engine import make_engine
+from ticketiq.database.models import Base
 from ticketiq.inference.sentiment import ensure_lexicon
 from ticketiq.inference.service import ModelService, model_text
 from ticketiq.models import tune
@@ -46,6 +48,8 @@ def client(request, service, tmp_path):
     libpq = os.getenv("TICKETIQ_LIBPQ_DIR")
     engine = make_engine(url, libpq)
     Base.metadata.drop_all(engine)
+    with engine.begin() as connection:
+        connection.execute(text("DROP TABLE IF EXISTS alembic_version"))
     engine.dispose()
     settings = Settings(database_url=url, artifacts_dir=tmp_path, nltk_dir=LEXICON)
     with TestClient(create_app(settings, service)) as test_client:
@@ -56,7 +60,11 @@ TICKET = {"track": "support", "subject": "Router", "body": "The router is down, 
 
 
 def test_health_and_model_listing(client):
-    assert client.get("/health").json() == {"status": "ok", "models_loaded": True}
+    assert client.get("/health").json() == {
+        "status": "ok",
+        "models_loaded": True,
+        "database": "ok",
+    }
     listed = client.get("/models").json()
     assert {m["task"] for m in listed} == {"queue", "type", "priority", "incident_priority"}
     assert [m["experimental"] for m in listed if m["task"] == "incident_priority"] == [True]

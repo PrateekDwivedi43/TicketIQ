@@ -1,0 +1,7 @@
+# Test and lint tools, on top of requirements-serve.txt. Used by continuous integration.
+-r requirements-serve.txt
+httpx==0.28.1
+mlflow==3.11.1
+pytest==8.3.4
+pytest-cov==7.1.0
+ruff==0.16.10
