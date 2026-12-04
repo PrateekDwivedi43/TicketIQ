@@ -13,3 +13,5 @@ mlruns/
 mlflow.db
 .venv-dashboard/
 dist/
+# Local database: may hold ticket text typed into the app.
+data/*.db

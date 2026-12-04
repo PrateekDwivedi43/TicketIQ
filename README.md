@@ -132,5 +132,7 @@ python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 | Support tickets (**synthetic**) | [Tobi-Bueck/customer-support-tickets](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets) | CC BY-NC 4.0 (non-commercial) |
 | Apache incidents | [av9ash/gitbugs](https://github.com/av9ash/gitbugs) | CC BY 4.0 |
 
+The [MIT license](LICENSE) covers the code only. Dataset text keeps the licenses above.
+
 Raw data is not committed. `data/annotation/` contains excerpts of both datasets; keep this
 attribution if you publish it.

@@ -21,10 +21,7 @@
    support data is non-commercial.
 2. Label `data/annotation/sentiment.csv` (200 rows: positive/neutral/negative).
 3. Label `data/annotation/duplicate_audit.csv` (`is_duplicate`: yes/no).
-4. Review and commit (nothing has been committed). Choose a code license if publishing.
-5. Optional: approve a PyTorch + all-MiniLM-L6-v2 download for semantic search.
-6. Optional clean-up: `E:\WSL\Ubuntu\ext4.vhdx` (stale copy), the Ubuntu backup in
-   `E:\WSL-backup`, and the old `~/projects/ticketiq` in Ubuntu.
+4. Optional: approve a PyTorch + all-MiniLM-L6-v2 download for semantic search.
 
 ## Missed or open
 
