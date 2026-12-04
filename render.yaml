@@ -11,3 +11,10 @@ services:
     envVars:
       - key: TICKETIQ_PUBLIC_DEMO
         value: "1"
+      # Optional, for sign-in (docs/sign-in.md). Entered in Render, never committed.
+      - key: TICKETIQ_DATABASE_URL
+        sync: false
+      - key: TICKETIQ_SUPABASE_URL
+        sync: false
+      - key: TICKETIQ_SUPABASE_KEY
+        sync: false

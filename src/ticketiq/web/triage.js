@@ -119,14 +119,15 @@ export function triagePage(config) {
   const output = el("div", { "aria-live": "polite" },
     card("Results", el("p", { class: "muted" }, "Enter a ticket, or pick an example, then analyse it.")));
   const buttons = [{ label: "Analyse", action: "analyze" }];
-  if (!config.public_demo) buttons.push({ label: "Analyse and save", action: "save", ghost: true });
+  if (config.can_save) buttons.push({ label: "Analyse and save", action: "save", ghost: true });
   const form = ticketForm(buttons, async (payload, action) => {
     const result = await api(action === "save" ? "/tickets" : "/analyze", payload);
     output.replaceChildren(...results(result, action === "save" ? result.id : null).filter(Boolean));
   });
   return [
     el("h1", {}, "Triage a ticket"),
-    el("p", { class: "lead" }, "Predictions, the words behind them, review flags and similar past tickets."),
+    el("p", { class: "lead" }, "Predictions, the words behind them, review flags and similar past tickets.",
+      config.accounts && !config.can_save && " Sign in with GitHub to save tickets."),
     el("div", { class: "grid workbench" }, form, output),
   ];
 }
