@@ -1,0 +1,490 @@
+ticket_id,candidate_id,similarity,ticket_text,candidate_text,is_duplicate
+hbase:13300141,hbase:13291720,0.7305,Add hadoop 3.2.x in our support matrix,Consider 2.10.0 in our support matrix,
+hbase:13285435,hbase:13285423,0.7714,"Remove deprecated setStopRow(byte[]) from Scan
+{{setStopRow(byte[]}} in {{Scan}} was deprecated back in 2.0.0 and should be removed for 3.0.0.","Remove deprecated Scan(byte[]) from Scan
+{{Scan(byte[])}} in {{Scan}} was deprecated back in 2.0.0 and should be removed for 3.0.0.",
+spark:13600984,spark:13368826,0.7579,"Change partitioning to SinglePartition if partition number is 1
+For node `RebalancePartitions` and `RebalanceByExpression`, if partition number is 1 we can use `SinglePartition` instead of other `Partitioning`.
+h4.","Change partitioning to SinglePartition if partition number is 1
+For node `Repartition` and `RepartitionByExpression`, if partition number is 1 we can use `SinglePartition` instead of other `Partitioning`.",
+spark:13503000,spark:13348372,0.5923,"Optimize LikeSimplification rule to improve multi like performance
+We can improve multi like by reorder the match expressions.","Optimize Like Any/All by LikeSimplification
+We should optimize Like Any/All by LikeSimplification to improve performance.",
+hadoop:13405997,hadoop:13404930,0.9064,Replace Guava VisibleForTesting by Hadoop's own annotation in hadoop-tools modules,Replace Guava VisibleForTesting by Hadoop's own annotation in hadoop-common-project modules,
+spark:13534030,spark:13534029,0.684,"_metadata.file_path regression
+As part of the [SparkPath refactor|https://issues.apache.org/jira/browse/<issue_key>] the behavior of `_metadata.file_path` was inadvertently changed. In Spark 3.4+ it now returns a non-encoded path string, as opposed to a url-encoded path string.
+This ticket is to fix that regression.","_metadata.file_path returns unescaled URLs
+As part of https://issues.apache.org/jira/browse/<issue_key> we changed the encoding of the string returned by `_metadata.file_path` from url-encoded to hadoop-path encoded (i.e. not encoded).
+This ticket is to undo that behavior change.",
+hbase:13419270,hbase:13343322,0.6617,Update to error-prone 2.10,Upgrade error prone to 2.4.0,
+hbase:13584930,hbase:13584929,0.7711,"Add 2.6.x in hadoop support matrix in our ref guide
+Now it is only up to 2.5.x.",Add JDK17 in the support matrix in our ref guide,
+cassandra:13562019,cassandra:13556762,0.6202,"Fix flaky test: org.apache.cassandra.tools.BulkLoaderTest.testBulkLoader_WithArgs1-_jdk17
+Seen here: https://app.circleci.com/pipelines/github/driftx/cassandra/1418/workflows/5d108993-69f8-4bb8-a616-93a1d904ff1a/jobs/67177/tests
+junit.framework.AssertionFailedError: Wrong thread status, active threads unaccounted for: [cluster2-nio-worker-2]
+at org.apache.cassandra.tools.OfflineToolUtils.assertNoUnexpectedThreadsStarted(OfflineToolUtils.java:120)
+at org.apache.cassandra.tools.BulkLoaderTest.testBulkLoader_WithArgs1(BulkLoaderTest.java:97)
+at java.base/jdk.internal.reflect.NativeMethodAccessorI","Test Failure: org.apache.cassandra.tools.BulkLoaderTest.testBulkLoader_WithArgs2
+h3.
+https://ci-cassandra.apache.org/job/Cassandra-trunk/1766/testReport/org.apache.cassandra.tools/BulkLoaderTest/testBulkLoader_WithArgs2_cdc_jdk17_arch_x86_64_python2_7/
+Error Message
+Wrong thread status, active threads unaccounted for: [cluster3-nio-worker-0]
+Stacktrace
+junit.framework.AssertionFailedError: Wrong thread status, active threads unaccounted for: [cluster3-nio-worker-0] at org.apache.cassandra.tools.OfflineToolUtils.assertNoUnexpectedThreadsStarted(OfflineToolUtils.java:120) at org.apache.cassandra",
+cassandra:13517684,cassandra:13517683,0.6066,"netty-all vulnerability: CVE-2022-41881
+This is showing in the OWASP scan.","netty-all vulnerability: CVE-2022-41915
+This is being reported by the OWASP scan.",
+cassandra:13321544,cassandra:13321542,0.9313,"Add a getter for InstanceConfig parameters - in-jvm-dtests-api
+In order to change the way config will be loaded (for reference <issue_key> ) a getter for the InstanceConfig parameters is needed
+CC [~maedhroz]","Add a getter for InstanceConfig parameters - in-jvm-dtest-api
+In order to change the way config will be loaded (for reference <issue_key> ) a getter for the InstanceConfig parameters is needed",
+cassandra:13330515,cassandra:13330514,0.8378,Rename master branch to trunk in cassandra-website,Rename master branch to trunk in cassandra-builds,
+cassandra:13471084,cassandra:13468954,0.7883,"WEBSITE - July 2022 edit for blog ""Talks & Sponsors Announced for Cassandra World Party 2022""
+This ticket is to capture the work associated with editing the June 2022 blog ""Talks & Sponsors Announced for Cassandra World Party 2022""
+This edit should go up *ASAP*. Please contact me, suggest changes, or correct information in the pull request if necessary.","WEBSITE - June 2022 blog ""Talks & Sponsors Announced for Cassandra World Party 2022""
+This ticket is to capture the work associated with publishing the June 2022 blog ""Talks & Sponsors Announced for Cassandra World Party 2022""
+If this blog cannot be published by the *June 29, 2022 publish date*, please contact me, suggest changes, or correct the date when possible in the pull request for the appropriate time that the blog will go live (on both the blog.adoc and the blog post's file).",
+hadoop:13345164,hadoop:13292552,0.5415,"Upgrade to hadoop-thirdparty-1.1.0
+As of now we are using the snapshot version.(1.1.0-SNAPSHOT)
+Make sure to change to the released version before release.","Update hadoop-thirdparty dependency version to 1.0.0
+Now hadoop-thirdparty 1.0.0 is released, its time to upgrade to released version in hadoop",
+hadoop:13601998,hadoop:13600070,0.6751,"Support analytics-accelerator-s3 input streams for parquet read performance
+S3 recently released [Analytics Accelerator Library for Amazon S3|https://github.com/awslabs/analytics-accelerator-s3] as an Alpha release, which is an input stream, with an initial goal of improving performance for Apache Spark workloads on Parquet datasets.
+This tracks stabilisation work of this integration into S3A.","S3A: Add initial support for analytics-accelerator-s3
+S3 recently released [Analytics Accelerator Library for Amazon S3|https://github.com/awslabs/analytics-accelerator-s3] as an Alpha release, which is an input stream, with an initial goal of improving performance for Apache Spark workloads on Parquet datasets.
+For example, it implements optimisations such as footer prefetching, and so avoids the multiple GETS S3AInputStream currently makes for the footer bytes and PageIndex structures.
+The library also tracks columns currently being read by a query using the parquet metadata, and then prefet",
+hbase:13568089,hbase:13547155,0.925,Bump cryptography from 41.0.6 to 42.0.0 in /dev-support/git-jira-release-audit,Bump cryptography from 41.0.0 to 41.0.3 in /dev-support/git-jira-release-audit,
+spark:13492496,spark:13314521,0.6519,"Upgrade ZSTD-JNI to 1.5.2-5
+This version start to support magicless frames:
+* [https://github.com/luben/zstd-jni/issues/151]
+* https://github.com/luben/zstd-jni/pull/235","Upgrade to Zstd 1.4.5-4
+This issue aims to upgrade to Zstd 1.4.5-4
+ZStd 1.4.5-4 fixes the following.
+- https://github.com/luben/zstd-jni/commit/3d16e515253a0b6941810ab3ee4055201ca9ff54
+- https://github.com/luben/zstd-jni/commit/3d51bdcb82c0003f943416cae7aba3f3001b1163",
+spark:13432763,spark:13432755,0.6737,Use error classes in org.apache.spark.partial,Use error classes in org.apache.spark.executor,
+hbase:13392834,hbase:13391220,1.0,Add download links for 2.4.5,Add download links for 1.7.1,
+spark:13393755,spark:13382768,0.5214,"Support comparison of ANSI intervals with different fields
+Support comparison of
+- a day-time interval with another day-time interval which has different fields
+- a year-month interval with another year-month interval where fields are different.
+The example below shows the issue:
+spark-sql> select interval '1' day > interval '1' hour;
+Error in query: cannot resolve '(INTERVAL '1' DAY > INTERVAL '01' HOUR)' due to data type mismatch: differing types in '(INTERVAL '1' DAY > INTERVAL '01' HOUR)' (interval day and interval hour).; line 1 pos 7;
+'Project [unresolvedalias((INTERVAL '1' DAY > INTERVA","Support fields by year-month interval type
+Extend YearMonthIntervalType to support:
+* INTERVAL YEAR
+* INTERVAL MONTH
+* INTERVAL YEAR TO MONTH",
+hbase:13588790,hbase:13549289,0.7889,[hbase-thirdparty] Run spotless & fix any existing spotless issues,[hbase-operator-tools] Run spotless:apply and fix any existing spotless issues,
+spark:13538048,spark:13538043,0.5428,"Enable DataFrameSlowTests for pandas 2.0.0.
+test list:
+* test_describe
+* test_between_time
+* test_product
+* test_iteritems
+* test_mad
+* test_cov
+* test_quantile","Enable SeriesTests for pandas 2.0.0.
+test list:
+* test_value_counts
+* test_append
+* test_astype
+* test_between
+* test_mad
+* test_quantile
+* test_rank
+* test_between_time
+* test_iteritems
+* test_product
+* test_factorize",
+hadoop:13477798,hadoop:13477797,0.8968,Replace Sets#newHashSet() and newTreeSet() with constructors directly hadoop-tool,Replace Sets#newHashSet() and newTreeSet() with constructors directly hadoop-mapreduce,
+hbase:13291669,hbase:13283347,0.5282,"Bump hadoop-two.version to 2.10.0 on master and branch-2
+See this discussion on mailing list
+https://lists.apache.org/thread.html/rbab2e79f25b38c85fe205390b3fdbc6711984881a994a499c54aee97%40%3Cdev.hbase.apache.org%3E","Let CPEPs also use our shaded protobuf
+See this discussion thread:
+https://lists.apache.org/thread.html/abd60a8985a4898bae03b2c3c51d43a6b83d67c00caff82ba9ab2712%40%3Cdev.hbase.apache.org%3E",
+hbase:13479121,hbase:13383841,0.7823,"Update ref guide about the 2.5.x release line
+The hadoop support matrix, release manager, etc.","Update ref guide about the 2.4.x release line
+we do not have 2.4 in the compatibility matrix and release manager section.",
+hadoop:13530938,hadoop:13484522,0.7967,"Backport of <issue_key>: Update jackson-databind for CVE fix for CVE-2022-42003
+This ticket is for jackson-databind version update to fix CVE 2022-42003.","Update jackson-databind to mitigate CVE-2022-42003
+Update jackson-databind to mitigate CVE-2022-42003",
+cassandra:13599414,cassandra:13320296,0.5247,"sstableloader fails for tables containing vector columns but return code is 0
+For Apache Cassandra 5.0, sstableloader fails to load data into a table which has vector columns but still returns 0.
+ERROR 07:34:38,796 Error parsing schema for table cycling.comments_vs: Cluster.getMetadata().getKeyspace(""cycling"").getTable(""comments_vs"") will be missing or incomplete
+java.lang.IllegalArgumentException: Could not parse type name vector<float, 5>
+at com.datastax.driver.core.DataTypeCqlNameParser.parse(DataTypeCqlNameParser.java:233)
+at com.datastax.driver.core.TableMetadata.build(TableMetadata.java:","sstableloader cannot parse schema of tables with CQL duration type
+h2. Symptom
+A user reported issues bulk loading data with {{sstableloader}} on C* 3.11 for a table with columns of type {{duration}}:
+ERROR 17:38:10,726 Error parsing schema for table datakeyspace.retrylog: Cluster.getMetadata().getKeyspace(""datakeyspace"").getTable(""retrylog"") will be missing or incomplete
+com.datastax.driver.core.exceptions.UnresolvedUserTypeException: Cannot resolve user type datakeyspace.duration
+at com.datastax.driver.core.DataTypeCqlNameParser.parse(DataTypeCqlNameParser.java:147) ~[cassandra-driver-core-3",
+spark:13578116,spark:13577536,0.6482,Promote ` KubernetesDriverConf` to `DeveloperApi`,Promote driverServiceName to KubernetesDriverConf,
+spark:13355075,spark:13354834,0.9427,"Improve performance for last_value over unbounded preceding window frame
+The current implement of `last_value` over unbounded preceding window frame will execute `updateExpressions` multiple times.
+In fact, `last_value` only execute `updateExpressions` once on the last row.","Improve performance for last_value over unbounded window frame
+The current implement of `last_value` over unbounded window frame will execute `updateExpressions` multiple times.
+In fact, `last_value` only execute `updateExpressions` once on the last row.",
+hadoop:13473155,hadoop:13450696,0.9003,"Update commons-net from 3.6 to 3.8.0.
+Current version 3.6 is almost ~5 years old
+Upgrading to new release to keep up for new features and bug fixes.","Upgrade commons-io to 2.11.0
+Current version 2.8.0 is almost ~2 years old
+Upgrading to new release to keep up for new features and bug fixes.",
+spark:13323015,spark:13312347,0.5252,"AsyncEventQueue: Exception scala.Some cannot be cast to java.lang.String
+Spark 3.0.0. Hadoop 3.2. Hive 2.3,7(built-in)
+Java Exception occurs when try to run a memory-intensive job. Although enough resources are available on the machine. But the actual exception doesn't look like occurred because of memory issue.
+java.lang.ClassCastException: scala.Some cannot be cast to java.lang.Stringjava.lang.ClassCastException: scala.Some cannot be cast to java.lang.String at org.json4s.JsonDSL.pair2jvalue(JsonDSL.scala:82) at org.json4s.JsonDSL.pair2jvalue$(JsonDSL.scala:82) at org.json4s.JsonDSL$.pair2jv","EventLoggingListener threw java.util.ConcurrentModificationException
+20/06/18 20:22:25 ERROR AsyncEventQueue: Listener EventLoggingListener threw an exception
+java.util.ConcurrentModificationException
+at java.util.Hashtable$Enumerator.next(Hashtable.java:1387)
+at scala.collection.convert.Wrappers$JPropertiesWrapper$$anon$6.next(Wrappers.scala:424)
+at scala.collection.convert.Wrappers$JPropertiesWrapper$$anon$6.next(Wrappers.scala:420)
+at scala.collection.Iterator.foreach(Iterator.scala:941)
+at scala.collection.Iterator.foreach$(Iterator.scala:941)
+at scala.collection.AbstractIterator.foreach(I",
+hbase:13315739,hbase:13315738,1.0,"Turn OFF Canary WebUI as default
+See parent issue. There is a CLASSPATH issue when running against hadoop3 that needs resolving. Meantime, the canary fails to run with a cryptic message. This will surprise operators. Let me make it so you ask for the canary webui; by default, it does not come up.","Turn OFF Canary WebUI as default
+See parent issue. There is a CLASSPATH issue when running against hadoop3 that needs resolving. Meantime, the canary fails to run with a cryptic message. This will surprise operators. Let me make it so you ask for the canary webui; by default, it does not come up.",
+hbase:13450732,hbase:13300411,0.9717,[hbase-thirdparty] Release hbase-thirdparty 4.1.1,Release hbase-thirdparty 3.3.0,
+cassandra:13409242,cassandra:13409241,0.9145,CEP-15: Cassandra Prototype,CEP-15: Accord Prototype,
+hadoop:13402753,hadoop:13402746,0.9376,"implement non-guava Precondition checkState
+As part In order to replace Guava Preconditions, we need to implement our own versions of the API.
+This Jira is to add the implementation {{checkState}} to the existing class {{org.apache.hadoop.util.Preconditions}}
++The plan is as follows+
+* implement {{org.apache.hadoop.util.Preconditions.checkState}} with the minimum set of interface used in the current hadoop repo.
+* we can replace {{guava.Preconditions}} by {{org.apache.hadoop.util.Preconditions}} once all the interfaces have been implemented (both this jira and <issue_key> are complete).
+* We n","implement non-guava Precondition checkArgument
+As part In order to replace Guava Preconditions, we need to implement our own versions of the API.
+This Jira is to add the implementation {{checkArgument}} to the existing class {{org.apache.hadoop.util.Preconditions}}
++The plan is as follows+
+* implement {{org.apache.hadoop.util.Preconditions.checkArgument}} with the minimum set of interface used in the current hadoop repo.
+* we can replace {{guava.Preconditions}} by {{org.apache.hadoop.util.Preconditions}} once all the interfaces have been implemented.
+* We need the change to be easily to be bac",
+hbase:13409083,hbase:13295059,0.55,"Can not add peer replicating to non-HBase
+Failed to add a peer replicating to non-HBase(like MQ) by implementing custom ReplicationEndpoint, got exception like this in my UT:
+2021-10-29T15:14:47,632 INFO [RPCClient-NioEventLoopGroup-5-3] client.RawAsyncHBaseAdmin$ReplicationProcedureBiConsumer(2761): Operation: ADD_REPLICATION_PEER, peerId: 1 failed with Invalid cluster key: , should not replicate to itself for HBaseInterClusterReplicationEndpoint2021-10-29T15:14:47,632 INFO [RPCClient-NioEventLoopGroup-5-3] client.RawAsyncHBaseAdmin$ReplicationProcedureBiConsumer(2761): Operation: ADD_REPLICA","[flakey test] TestRegionReplicaFailover.testSecondaryRegionKill fails.
+Run into the following error locally:
+-------------------------------------------------------------------------------
+Test set: org.apache.hadoop.hbase.regionserver.TestRegionReplicaFailover
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 97.391 s <<< FAILURE! - in org.apache.hadoop.hbase.regionserver.TestRegionReplicaFailover
+org.apache.hadoop.hbase.regionserver.TestRegionReplicaFailover.testSecondaryRegionKill Time elapsed: 28.",
+cassandra:13555391,cassandra:13553764,0.8148,"BLOG - Apache Cassandra 5.0 Features: Unified Compaction Strategy
+This ticket is to capture the work associated with publishing the blog ""Apache Cassandra 5.0 Features: Unified Compaction Strategy""
+This blog can be published as soon as possible, but if it cannot be published within a week of the noted publish date *(October 24)*, please contact me, suggest changes, or correct the date when possible in the pull request for the appropriate time that the blog will go live (on both the blog.adoc and the blog post's file).","BLOG - Apache Cassandra 5.0 Features: Dynamic Data Masking
+This ticket is to capture the work associated with publishing the blog ""Apache Cassandra 5.0 Features: Dynamic Data Masking""
+This blog can be published as soon as possible, but if it cannot be published within a week of the noted publish date *(October 11)*, please contact me, suggest changes, or correct the date when possible in the pull request for the appropriate time that the blog will go live (on both the blog.adoc and the blog post's file).",
+spark:13558303,spark:13552822,0.9226,Add `Python 3.10` to the Daily Python Github Action job,Add Python GitHub Action Daily Job,
+spark:13433831,spark:13433391,0.7162,Bump minimum Volcano version to v1.5.1,Set the minimum Volcano version,
+spark:13570582,spark:13554876,0.942,"Assign error classes to FILTER expression errors
+Choose a proper name for the error class *_LEGACY_ERROR_TEMP_102[4-7]* defined in {*}common/utils/src/main/resources/error/error-classes.json{*}. The name should be short but complete (look at the example in error-classes.json).
+Add a test which triggers the error from user code if such test still doesn't exist. Check exception fields by using {*}checkError(){*}. The last function checks valuable error fields only, and avoids dependencies from error text message. In this way, tech editors can modify error format in error-classes.json, and don't ","Assign name to _LEGACY_ERROR_TEMP_215[6,7,8]
+Choose a proper name for the error class *_LEGACY_ERROR_TEMP_2153* defined in {*}core/src/main/resources/error/error-classes.json{*}. The name should be short but complete (look at the example in error-classes.json).
+Add a test which triggers the error from user code if such test still doesn't exist. Check exception fields by using {*}checkError(){*}. The last function checks valuable error fields only, and avoids dependencies from error text message. In this way, tech editors can modify error format in error-classes.json, and don't worry of Spark's",
+cassandra:13439525,cassandra:13434893,0.5935,"jackson-databind 2.13.2 is vulnerable to CVE-2020-36518
+Seems like it's technically possible to cause a DoS with nested json.","Upgrade jackson-databind for CVE-2020-36518
+jackson-databind-2.12.5.jar is vulnerable and should be upgraded.",
+hbase:13300390,hbase:13291200,1.0,Backport <issue_key> to branch-2.2,Backport <issue_key> to branch-1,
+spark:13404936,spark:13402676,0.9132,"Read/write dataframes with ANSI intervals from/to ORC files
+Implement writing and reading ANSI intervals (year-month and day-time intervals) columns in dataframes to ORC datasources.","Read/write dataframes with ANSI intervals from/to parquet files
+Implement writing and reading ANSI intervals (year-month and day-time intervals) columns in dataframes to Parquet datasources.",
+spark:13486510,spark:13486018,0.5362,Add Deduplicate to Connect proto,Add WHERE to Connect proto and DSL,
+cassandra:13380245,cassandra:13376987,0.872,"Flaky TestPaxos.test_replica_availability
+Flaky [TestPaxos.test_replica_availability|https://ci-cassandra.apache.org/job/<issue_key>.0/55/testReport/junit/dtest.paxos_test/TestPaxos/test_replica_availability/]
+Error Message
+cassandra.Unavailable: Error from server: code=1000 [Unavailable exception] message=""Cannot achieve consistency level SERIAL"" info={'consistency': 'SERIAL', 'required_replicas': 2, 'alive_replicas': 1}
+Stacktrace
+self = <paxos_test.TestPaxos object at 0x7ff6f83299d0>
+def test_replica_availability(self):
+""""""
+@jira_ticket <issue_key>
+Regression test for a bug (<issue_key>) th","Flaky TestPaxos
+During testing for some other ticket I found in a test run [this|https://ci-cassandra.apache.org/job/Cassandra-devbranch/736/testReport/junit/dtest-novnode.paxos_test/TestPaxos/test_cluster_availability/] paxos failure
+Error Message
+cassandra.Unavailable: Error from server: code=1000 [Unavailable exception] message=""Cannot achieve consistency level SERIAL"" info={'consistency': 'SERIAL', 'required_replicas': 1, 'alive_replicas': 0}
+Stacktrace
+self = <paxos_test.TestPaxos object at 0x7fafbd3f4850>
+@pytest.mark.no_vnodes
+def test_cluster_availability(self):
+# Warning, a change in ",
+hadoop:13478258,hadoop:13350592,0.5822,"ITestS3AIOStatisticsContext failure
+test failure running the new ITestS3AIOStatisticsContext. attaching the stack and log file.
+This happened on a large (12 thread) test run, but i can get it to come back intermittently on repeated runs of the whole suite, but never when i just run the single test case.
+[ERROR] testThreadIOStatisticsForDifferentThreads(org.apache.hadoop.fs.s3a.ITestS3AIOStatisticsContext) Time elapsed: 3.616 s <<< FAILURE!
+java.lang.AssertionError:
+[Counter named stream_write_bytes]
+Expecting actual not to be null
+at org.apache.hadoop.fs.statistics.IOStatisticAssertions.lookup","intermittent ITestS3AInconsistency.testGetFileStatus failure.
+[*ERROR*] *Tests* *run: 3*, *Failures: 1*, Errors: 0, Skipped: 0, Time elapsed: 30.944 s *<<< FAILURE!* - in org.apache.hadoop.fs.s3a.*ITestS3AInconsistency*
+[*ERROR*] testGetFileStatus(org.apache.hadoop.fs.s3a.ITestS3AInconsistency) Time elapsed: 6.471 s <<< FAILURE!
+java.lang.AssertionError: getFileStatus should fail due to delayed visibility.
+at org.junit.Assert.fail(Assert.java:88)
+at org.apache.hadoop.fs.s3a.ITestS3AInconsistency.testGetFileStatus(ITestS3AInconsistency.java:114)
+at sun.reflect.NativeMethodAccessorImpl.invoke0(N",
+spark:13391621,spark:13349005,0.541,Update maven-checkstyle-plugin to 3.1.2 and checkstyle to 8.43,Upgrade checkstyle plugins,
+hbase:13400648,hbase:13399950,0.5024,Use store file tracker when snapshoting,Implement a region based store file tracker,
+spark:13596800,spark:13564422,1.0,Upgrade `curator` to 5.7.1,Upgrade `curator` to 5.6.0,
+cassandra:13559361,cassandra:13445870,0.5344,"Test Failure: org.apache.cassandra.distributed.test.log.FetchLogFromPeersTest.testSchema-_jdk11
+In j11_jvm_dtests_vnode, ref <issue_key>
+https://app.circleci.com/pipelines/github/mike-tr-adamson/cassandra/402/workflows/92aacb84-fd3a-48e0-9fb2-d1e2fe6fc71a/jobs/35324/tests
+org.apache.cassandra.distributed.shared.ShutdownException: Uncaught exceptions were thrown during test
+at org.apache.cassandra.distributed.impl.AbstractCluster.checkAndResetUncaughtExceptions(AbstractCluster.java:1124)
+at org.apache.cassandra.distributed.impl.AbstractCluster.close(AbstractCluster.java:1110)
+at org.apache.cass","Fix flaky dtest - org.apache.cassandra.distributed.test.SchemaTest.readRepair
+org.apache.cassandra.distributed.shared.ShutdownException: Uncaught exceptions were thrown during test
+at org.apache.cassandra.distributed.impl.AbstractCluster.checkAndResetUncaughtExceptions(AbstractCluster.java:1056)
+at org.apache.cassandra.distributed.impl.AbstractCluster.close(AbstractCluster.java:1042)
+at org.apache.cassandra.distributed.test.SchemaTest.readRepair(SchemaTest.java:46)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAc",
+spark:13570378,spark:13569890,0.9196,Client Side Listener - Client side implementation,Client Side Listener - Server side implementation,
+cassandra:13556240,cassandra:13556238,0.7433,"Refactor StorageService to relocate functionality to more appropriate classes
+Historically, {{StorageService}} contains much of the logic related to bootstrap, decommission, token movement and so on. Although much of this has already been refactored in the {{cep-21-tcm}} branch, there remains plenty of room for improvement.
+Implementation can be found in:
+https://github.com/beobal/cassandra/commit/525f46d7961e7ffaa126792d5d003e9a42ef6c63
+CI summary results attached. For right now, we've only been foccussing on unit tests, in-jvm & python dtests, so the failures in other suites are to be expect","Test assigning the same token to multiple nodes
+Add a test to ensure a node cannot join the cluster with a token already assigned to another peer
+Implementation can be found in:
+https://github.com/beobal/cassandra/commit/b9e70ffa12455119396a1bcdc60e3dfc64b4f795
+CI summary results attached. For right now, we've only been foccussing on unit tests, in-jvm & python dtests, so the failures in other suites are to be expected. Unfortunately, the archive containing the detailed results is too large to attach as a single file, so will look into the best way to work around that.
+The intention is to fix ",
+hbase:13407361,hbase:13322141,0.986,Add 2.3.7 to downloads page,Add 2.3.1 to the downloads page,
+spark:13588907,spark:13560346,1.0,Upgrade commons-cli to 1.9.0,Upgrade commons-cli to 1.6.0,
+spark:13573411,spark:13573405,0.9058,Connector module: Migrate logError with variables to structured logging framework,Hive module: Migrate logError with variables to structured logging framework,
+hbase:13368690,hbase:13291200,1.0,Backport <issue_key> to branch-1,Backport <issue_key> to branch-1,
+hbase:13292528,hbase:13279532,0.6448,Bump branch-2 version to 2.4.0-SNAPSHOT,Set version as 2.2.4-SNAPSHOT in branch-2.2,
+spark:13600707,spark:13341379,0.7354,Improving char/varchar support,support char/varchar type,
+spark:13521860,spark:13514142,0.7198,"Upgrade versions-maven-plugin to 2.14.2
+https://github.com/mojohaus/versions/releases/tag/2.14.2",Upgrade `versions-maven-plugin` to 2.14.1,
+cassandra:13434894,cassandra:13434556,0.5434,"Test Failure: org.apache.cassandra.distributed.test.CASTest.testConflictingWritesWithStaleRingInformation
+Intermittent failures on {{org.apache.cassandra.distributed.test.CASTest}} for trunk:
+* [testConflictingWritesWithStaleRingInformation|https://ci-cassandra.apache.org/job/Cassandra-trunk/1024/testReport/org.apache.cassandra.distributed.test/CASTest/testConflictingWritesWithStaleRingInformation_3/]
+* [testSuccessfulWriteBeforeRangeMovement|https://ci-cassandra.apache.org/job/Cassandra-trunk/1025/testReport/org.apache.cassandra.distributed.test/CASTest/testSuccessfulWriteBeforeRangeMovement/","flaky in jvm CasCriticalSectionTest.criticalSectionTest
+From CI, there are variations of this error:
+org.apache.cassandra.exceptions.CasWriteTimeoutException: CAS operation timed out: received 0 of 3 required responses after 0 contention retries at org.apache.cassandra.service.paxos.Paxos$MaybeFailure.markAndThrowAsTimeoutOrFailure(Paxos.java:547) at org.apache.cassandra.service.paxos.Paxos.cas(Paxos.java:732) at org.apache.cassandra.service.paxos.Paxos.cas(Paxos.java:618) at org.apache.cassandra.service.StorageProxy.cas(StorageProxy.java:307) at org.apache.cassandra.cql3.statements.Modificati",
+cassandra:13524261,cassandra:13424991,0.5066,"Test Failures: org.apache.cassandra.net.ProxyHandlerConnectionsTest.testExpireSome
+Seen once, filed 2/10/23
+h1. Regression
+org.apache.cassandra.net.ProxyHandlerConnectionsTest.testExpireSome-cdc (from org.apache.cassandra.net.ProxyHandlerConnectionsTest-cdc)
+Failing for the past 1 build (Since [#270|https://ci-cassandra.apache.org/job/<issue_key>.1/270/] )
+[Took 1 min 0 sec.|https://ci-cassandra.apache.org/job/<issue_key>.1/270/testReport/org.apache.cassandra.net/ProxyHandlerConnectionsTest/testExpireSome_cdc_2/history]
+!https://ci-cassandra.apache.org/static/f3f9be2d/images/32x32/health-80plu","Test Failure: org.apache.cassandra.net.ProxyHandlerConnectionsTest.suddenDisconnect-cdc
+https://ci-cassandra.apache.org/job/<issue_key>.0/316/testReport/org.apache.cassandra.net/ProxyHandlerConnectionsTest/suddenDisconnect_cdc/
+See same failure on org.apache.cassandra.net.ProxyHandlerConnectionsTest.suddenDisconnect-compression as well
+Failed 1 times in the last 11 runs. Flakiness: 10%, Stability: 90%
+Stacktrace
+java.util.concurrent.TimeoutException
+at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1886)
+at java.base/java.util.concurrent.CompletableFuture.get(",
+hadoop:13394820,hadoop:13326560,0.5222,"Update link of wiki on README
+The [README|https://github.com/apache/hadoop#readme] on [github repo|https://github.com/apache/hadoop] is deprecated now.
+Let's update it to [HADOOP2|https://cwiki.apache.org/confluence/display/HADOOP2]","Website to link to latest Hadoop wiki
+Currently the website links to the [old wiki|https://wiki.apache.org/hadoop]. Shall we update that to the latest one: https://cwiki.apache.org/confluence/display/HADOOP2/Home
+Or am I confused which one is latest, https://wiki.apache.org/hadoop or https://cwiki.apache.org/confluence/display/HADOOP2?",
+spark:13515844,spark:13515829,0.549,"Support Column.bitwiseAND,bitwiseOR,bitwiseXOR,eqNullSafe,isNotNull,isNull,isin
+Doctest in pyspark.sql.connect.column.Column.bitwiseAnd fails with the error below:
+File ""/Users/s.singh/personal/spark-oss/python/pyspark/sql/connect/column.py"", line 86, in pyspark.sql.connect.column.Column.bitwiseAND
+Failed example:
+df.select(df.a.bitwiseAND(df.b)).collect()
+Exception raised:
+Traceback (most recent call last):
+File ""/usr/local/Cellar/<email>/3.10.8/Frameworks/Python.framework/Versions/3.10/lib/python3.10/doctest.py"", line 1350, in __run
+exec(compile(example.source, filename, ""single"",
+File ""<doc","Support star in groupBy.agg()
+Doctest in {{pyspark.sql.connect.group.GroupedData.agg}} fails with the error below:
+Failed example:
+df.groupBy(df.name).agg({""*"": ""count""}).sort(""name"").show()
+Exception raised:
+Traceback (most recent call last):
+File ""/.../miniconda3/envs/python3.9/lib/python3.9/doctest.py"", line 1336, in __run
+exec(compile(example.source, filename, ""single"",
+File ""<doctest pyspark.sql.connect.group.GroupedData.agg[4]>"", line 1, in <module>
+df.groupBy(df.name).agg({""*"": ""count""}).sort(""name"").show()
+File ""/.../spark/python/pyspark/sql/connect/dataframe.py"", line 538, in show
+pri",
+hadoop:13337764,hadoop:13337294,0.623,"Backport <issue_key>-""NativeAzureFileSystem does not support setXAttr"" and <issue_key>. ""Improve wasb and abfs resilience on double close() calls. followup to abfs close() fix."" to branch-2.10
+Backport:
+<issue_key>-""NativeAzureFileSystem does not support setXAttr"" to branch-2.10
+<issue_key>. ""Improve wasb and abfs resilience on double close() calls. followup to abfs close() fix.""
+from branch-3.2 to branch-2.10","Backport <issue_key>-""NativeAzureFileSystem does not support setXAttr"" to branch-3.2
+Backport:
+<issue_key>-""NativeAzureFileSystem does not support setXAttr"" to branch-3.2",
+hadoop:13383256,hadoop:13346277,0.6233,"Remove Hadoop 3.1.4 from the download page
+Since Hadoop 3.1.x is EoL, 3.1.4 should be removed from https://hadoop.apache.org/releases.html.","Remove Hadoop 2.9.2 from the download page
+2.9.x is EoL: https://cwiki.apache.org/confluence/display/HADOOP/EOL+%28End-of-life%29+Release+Branches
+Let's remove 2.9.2 from https://hadoop.apache.org/releases.html",
+hbase:13578284,hbase:13334790,0.5366,Remove deprecated fields in HBTU,Remove deprecated fields in HConstants which should be removed in 3.0.0,
+cassandra:13383346,cassandra:13380206,0.571,"Unable to replace node if cluster is in mixed major version
+This should be independent of cluster size, but in my example repro, I have a 6 node cluster where 5 nodes are on 3.0, one node is on 2.1, and replacing any of the 3.0 nodes (such that new node bootstraps from neighbors) fails during the bootstrap phase of the new node with the below exception.
+This version of C* includes fix for <issue_key>.
+ERROR [main] 2021-06-11 07:47:36,500 CassandraDaemon.java:822 - Exception encountered during startup
+java.lang.RuntimeException: Didn't receive schemas for all known versions within the timeout. ","Unable to replace node with stale schema
+After <issue_key> operators are no longer permitted to replace a terminated node with a stale schema. That is, launching a node to replace NodeA in the following scenario:
+NodeA (terminated): schema=V0
+All others (alive): schema=V1
+yields:
+ERROR [main] 2021-04-30 19:10:23,410 CassandraDaemon.java:822 - Exception encountered during startup
+java.lang.RuntimeException: Didn't receive schemas for all known versions within the timeout
+at org.apache.cassandra.service.StorageService.waitForSchema(StorageService.java:887) ~[nf-<issue_key>.0.24.1.jar:3.0.24.1]
+a",
+cassandra:13316973,cassandra:13298729,0.5439,"Multiple failures in cqlsh_tests.test_cqlsh.TestCqlsh
+At least the following tests in cqlsh_tests.test_cqlsh.TestCqlsh need to be investigated:
+{{test_describe_types}}
+{{test_describe_functions}}
+{{test_pycodestyle_compliance}}
+For a recent example of this, see [https://app.circleci.com/pipelines/github/maedhroz/cassandra/51/workflows/4fd639f6-6523-4520-961e-5b5c384a13b3/jobs/281]. These three tests fail locally and consistently against {{<issue_key>.0}}, but not on {{trunk}}.
+{{test_pycodestyle_compliance}} seems to fail only on 3.0 and 3.11.","cqlsh_tests.test_cqlsh.TestCqlsh.test_pycodestyle_compliance fails on trunk
+This recently started to fail with Python 3.8 as can be seen [here|https://ci-cassandra.apache.org/job/Cassandra-trunk/73/testReport/junit/cqlsh_tests.test_cqlsh/TestCqlsh/test_pycodestyle_compliance/]",
+spark:13380890,spark:13365989,0.5766,"Upgrade Jackson to 2.12.3
+Bring some bug fixes like:
+* [#3108|https://github.com/FasterXML/jackson-databind/issues/3108]: {{TypeFactory}} cannot convert {{Collection}} sub-type without type parameters to canonical form and back
+* [#207|https://github.com/FasterXML/jackson-modules-java8/issues/207]: Fail to serialize {{TemporalAdjuster}} type with 2.12
+More details:
+[https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.12.3]
+And the master branch of avro has upgrade Jackson to 2.12.3","Upgrade Jackson to 2.12.2
+Upgrade Jackson to 2.12.2 to make it easy to upgrade Avro 1.10.2.
+More details:
+[https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.12]",
+hadoop:13379567,hadoop:13379563,0.929,Replace Guava Sets usage by Hadoop's own Sets in hadoop-yarn-project,Replace Guava Sets usage by Hadoop's own Sets in hadoop-hdfs-project,
+spark:13383301,spark:13382943,0.7575,"Support casting of String to timestamp without time zone type
+Extend the Cast expression and support in casting StringType toTimestampWithoutTZType","Support casting of timestamp without time zone to strings
+Extend the Cast expression and support TimestampWithoutTZType in casting to StringType.",
+spark:13591997,spark:13398561,0.6841,Upgrade `aircompressor` to 2.0.2,"Upgrade aircompressor to 1.21
+We need to upgrade `aircompressor` to bring the latest bug fix. Aircompressor 1.17/1.18/1.19/1.20 has this bug.
+- https://github.com/airlift/aircompressor/commit/1e364f713390008eada1daa451e7b42cd6647250",
+hadoop:13407345,hadoop:13316300,0.81,"unguava: remove Preconditions from hdfs-projects module
+Replace guava Preconditions by internal implementations that rely on java8+ APIs in the hadoop.util for all modules in hadoop-hdfs-project","remove guava Preconditions from Hadoop-common-project modules
+Replace guava Preconditions by internal implementations that rely on java8+ APIs in the hadoop",
+spark:13491272,spark:13485298,0.6952,"Reuse the broadcast exchange for bloom filter
+Currently, if the creation side of bloom filter could be broadcasted, Spark cannot inject a bloom filter or InSunquery filter into the application side.
+In fact, we can inject bloom filter which could reuse the broadcast exchange and improve performance.","Relax the restrictions of broadcast join on bloom filter
+Currently, if the creation side of bloom filter could be broadcasted, Spark cannot inject a bloom filter or InSunquery filter into the application side.
+In fact, although we use broadcast join and improves the performance, compared with the reduction of data volume, it is still worse if the application side have many rows.
+We just need the creation side is small enough.",
+spark:13506230,spark:13506229,0.5048,"Assign a name to the error class _LEGACY_ERROR_TEMP_1105
+Assign a name to the legacy error class _LEGACY_ERROR_TEMP_1105, improve error message and tests.","Assign a name to the error class _LEGACY_ERROR_TEMP_1203
+Assign a name to the legacy error class _LEGACY_ERROR_TEMP_1203, improve error message and tests.",
+hbase:13592449,hbase:13346855,1.0,Run a correctness test with ITBLL,Run a correctness test with ITBLL,
+hadoop:13368667,hadoop:13326596,0.5252,"Upgrade Zookeeper to 3.6.3 and Curator to 5.2.0
+Let's upgrade Zookeeper and Curator to 3.6.3 and 5.2.0 respectively.
+Curator 5.2 also supports Zookeeper 3.5 servers.","Upgrade zookeeper to 3.4.14 on branch-2.10
+Since versions of zookeeper and curator have different history between branch-2.10 and trunk, I filed this to upgrade both zookeeper and curator on branch-2.10.",
+hbase:13284121,hbase:13277358,0.7955,Set version as 2.1.9 in branch-2.1 in prep for first RC of 2.1.9,Set version to 2.2.3 in branch-2.2 for first RC of 2.2.3,
+spark:13412913,spark:13412912,0.7853,"Inline type hints for python/pyspark/ml/classification.py
+Inline type hints from python/pyspark/ml/classification.pyi to python/pyspark/ml/classification.py.","Inline type hints for python/pyspark/ml/base.py
+Inline type hints from python/pyspark/ml/base.pyi to python/pyspark/ml/base.py.",
+hbase:13322645,hbase:13291200,0.6247,Backport part of <issue_key> and <issue_key>,Backport <issue_key> to branch-1,
+hbase:13373386,hbase:13322138,0.8355,"Pushed signed release tag
+Push signed rel/2.2.7 tag.",Push signed release tag,
+hbase:13562832,hbase:13383827,1.0,Update downloads.xml for release 2.5.7,Update downloads.xml for release 2.4.4,
+hadoop:13597028,hadoop:13573800,1.0,Upgrade hadoop3 docker scripts to 3.4.1,Upgrade hadoop3 docker scripts to 3.4.0,
+cassandra:13530503,cassandra:13530501,0.8205,"CEP-15 (Accord) ConcurrentModificationException in accord.coordinate.tracking.ReadTracker.trySendMore
+java.util.ConcurrentModificationException
+at java.base/java.util.ArrayList.sort(ArrayList.java:1752)
+at accord.coordinate.tracking.ReadTracker.trySendMore(ReadTracker.java:262)
+at accord.coordinate.ReadCoordinator.trySendMore(ReadCoordinator.java:206)
+at accord.coordinate.tracking.AbstractTracker$ShardOutcomes.toRequestStatus(AbstractTracker.java:74)
+at accord.coordinate.tracking.AbstractTracker$ShardOutcomes.access$100(AbstractTracker.java:39)
+at accord.coordinate.tracking.AbstractTracker.rec","CEP-15 (Accord) accord.coordinate.tracking.ReadTracker.recordInFlightRead fails with {number} already in flight and Nothing in flight for {number}
+java.lang.IllegalStateException: 1684148777 already in flight
+at accord.coordinate.tracking.ReadTracker.recordInFlightRead(ReadTracker.java:178)
+at accord.coordinate.tracking.ReadTracker.trySendMore(ReadTracker.java:284)
+at accord.coordinate.ReadCoordinator.trySendMore(ReadCoordinator.java:206)
+at accord.coordinate.tracking.AbstractTracker$ShardOutcomes.toRequestStatus(AbstractTracker.java:74)
+at accord.coordinate.tracking.AbstractTracker$ShardOutco",
+spark:13343209,spark:13317538,0.5536,"Forbid binary type as partition column
+Forbid binary type as partition column",Forbid create view with null type,
+spark:13571927,spark:13504693,1.0,Upgrade `ZooKeeper` to 3.9.2,Upgrade ZooKeeper to 3.6.3,
+hadoop:13405998,hadoop:13404930,0.9342,Replace Guava VisibleForTesting by Hadoop's own annotation in hadoop-yarn-project modules,Replace Guava VisibleForTesting by Hadoop's own annotation in hadoop-common-project modules,
+hadoop:13595043,hadoop:13402862,0.659,"Add option to add parent directory of source directories to target directories
+Currently, when we execute the Hadoop distcp with -update -delete src1/* src2/* dest command to keep the source and target directories exactly the same。 When either -update or -overwrite is specified, the *contents* of the source-directories are copied to target, and not the source directories themselves.
+Consider a copy from /source/first/ and /source/second/ to /target/, where the source paths have the following contents:
+hdfs://nn1:8020/source/first/1
+hdfs://nn1:8020/source/first/2
+hdfs://nn1:8020/source/second/1","Document of ""DistCp Guide"" is wrong
+In [https://hadoop.apache.org/docs/stable/hadoop-distcp/DistCp.html] ,it says
+Now, consider the following copy operation:
+distcp hdfs://nn1:8020/source/first hdfs://nn1:8020/source/second hdfs://nn2:8020/target
+With sources/sizes:
+hdfs://nn1:8020/source/first/1 32
+hdfs://nn1:8020/source/first/2 32
+hdfs://nn1:8020/source/second/10 64
+hdfs://nn1:8020/source/second/20 32
+And destination/sizes:
+hdfs://nn2:8020/target/1 32
+hdfs://nn2:8020/target/10 32
+hdfs://nn2:8020/target/20 64
+Will effect:
+hdfs://nn2:8020/target/1 32
+hdfs://nn2:8020/target/2 32
+hdfs://nn2:8020",
+hbase:13468474,hbase:13357194,0.5747,"TestReplicationValueCompressedWAL is flaky
+https://nightlies.apache.org/hbase/HBase-Flaky-Tests/master/3752/hbase-server/target/surefire-reports/org.apache.hadoop.hbase.replication.regionserver.TestReplicationValueCompressedWAL-output.txt
+2022-06-26T08:41:27,359 DEBUG [RS_REFRESH_PEER-regionserver/jenkins-hbase19:0-0.replicationSource,2.replicationSource.wal-reader.jenkins-hbase19.apache.org%2C44659%2C1656232862372,2] wal.ProtobufLogReader(448): Encountered a malformed edit, seeking back to last good position in file, from 65537 to 65536
+java.io.EOFException: Partial PB while reading WAL, prob","Frequent replication ""Encountered a malformed edit"" warnings
+A sequence of two log lines are frequently printed at WARN level when replication is active. Can be several times per minute per regionserver when taking writes with replication active. These can appear after a WAL roll or after the log archiver moves a WAL file.
+Is this an off-by one error? (Will have to look at the code.)
+If this is expected and harmless, WARN level logging is the wrong thing to do, it will trigger operator concern.
+The first:
+2021-02-05 16:42:27,269 WARN [RS_REFRESH_PEER-regionserver/HOST:8120-0.replicationSource,",
+hbase:13550302,hbase:13550298,0.5275,"[hbase-connectors] CVE-2020-15250 in org.glassfish:javax.el:jar:3.0.1-b08
+This is a direct dependency in https://github.com/apache/hbase-connectors/blob/master/pom.xml
+*Version Affected*
+[3.0-b01,3.0.1-b12]
+*Issue*
+org.glassfish:javax.el:jar:3.0.1-b08:compile cause vulnerability as mentioned in https://mvnrepository.com/artifact/org.glassfish/javax.el/3.0.1-b08","Replace javax.servlet.jsp dependency with tomcat-jasper
+*Problem Statement*
+HBase has to explicitly depends on org.glassfish:javax.el:jar:3.0.1-b08 as this dependency is needed by javax.servlet.jsp. This direct dependency was added due to https://issues.apache.org/jira/browse/<issue_key>
+mvn dependency tree shows below
+[INFO] | +- org.glassfish.web:javax.servlet.jsp:jar:2.3.2:compile
+[INFO] | | \- org.glassfish:javax.el:jar:3.0.1-b08:compile
+org.glassfish:javax.el:jar:3.0.1-b08:compile has [https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-15250]
+We have ton of Jiras and HBase around gla",
+hadoop:13404700,hadoop:13387240,0.5333,"Provide replacement for deprecated APIs of commons-io IOUtils
+Replace deprecated API usage of commons-io IOUtils after we have upgraded commons-io as part of <issue_key>.","Replace IOUtils#closeQuietly usages
+IOUtils#closeQuietly is deprecated since 2.6 release of commons-io without any replacement. Since we already have good replacement available in Hadoop's own IOUtils, we should use it.",
+spark:13587600,spark:13582624,1.0,Upgrade mssql-jdbc to 12.8.0.jre11,Upgrade mssql-jdbc to 12.6.2.jre11,
+cassandra:13538338,cassandra:13445288,0.7145,"Upgrade to 4.1.1 fails with NullPointerException
+When upgrading from 3.11.14 to 4.1.1 —and when {{internode_encryption}} is one of {{dc}} or {{{}rack{}}}— startup fails with an NPE.
+io.netty.handler.codec.DecoderException: java.lang.NullPointerException
+at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:478)
+at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:276)
+at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:379)
+at io.netty.channel.AbstractChannelHandlerContext.invokeCha","on SSL Handshake issues org.apache.cassandra.net.InboundConnectionInitiator$Handler spams log as it can not remove itself
+In trying to get python dtests stable after <issue_key> the following error was detected on trunk (see https://app.circleci.com/pipelines/github/dcapwell/cassandra/1472/workflows/4cf41e3a-21bc-4657-9ec2-d4468e3ac8b2/jobs/12233 sslnodetonode_test.py::TestNodeToNodeSSLEncryption::test_ssl_correct_hostname_with_validation):
+[node1] 'ERROR [Messaging-EventLoop-3-4] 2022-05-17 00:03:42,560 InboundConnectionInitiator.java:396 - Failed to properly handshake with peer /127.0.0.1:35",
+hadoop:13598720,hadoop:13598048,0.9894,"Remove usage of sun.misc.Unsafe
+when we build hadoop in JDK11 runtime based on [<issue_key>|https://github.com/apache/hadoop/pull/7085] , JDK11 build is failing as flowing due to: {{package sun.misc does not exist}} in.
+This is because that package sun.misc is not supported after jdk11.
+The purpose of this JIRA is to replace the .misc.Unsafe.
+related java class:
+NativeIO.java
+FastByteComparisons.java
+AbstractFuture.java
+ShortCircuitShm.java
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.10.1:compile (default-compile) on project hadoop-common: Compilation failur","[JDK17] Remove usage of sun.misc.Signal
+when we build hadoop in JDK11 runtime based on [https://github.com/apache/hadoop/pull/7085|https://github.com/apache/hadoop/pull/7085,] JDK11 build is failing as flowing due to: {{package sun.misc does not exist}} in.
+This is because that package sun.misc is not supported after jdk11.
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.10.1:compile (default-compile) on project hadoop-common: Compilation failure: Compilation failure:
+[ERROR] /hadoop/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/util/Signal",
+hbase:13337716,hbase:13322100,0.7588,"Optimize in-memory representation for HBase map reduce table splits for MultiTableInputFormat
+It has been observed that when the table has too many regions, MR jobs consume a lot of memory in the client. This is because we keep the region level information in memory and the memory heavy object is TableSplit because of the Scan object as a part of it.
+There is a jira [<issue_key>|https://issues.apache.org/jira/projects/HBASE/issues/<issue_key>] which fix this single table TableInputFormat because we do not use the scan object from TableSplit in this case.
+However, it looks like we can do some o","Optimize in-memory representation of mapreduce TableSplit objects
+It has been observed that when the table has too many regions, MR jobs consume a lot of memory in the client. This is because we keep the region level information in memory and the memory heavy object is TableSplit because of the Scan object as a part of it.
+However, it looks like the TableInputFormat for single table doesn't need to store the scan object in the TableSplit because we do not use it and all the splits are expected to have the exact same scan object. In TableInputFormat we use the scan object directly from the MR c",
+spark:13341930,spark:13339088,1.0,Update SBT to 1.4.4,Update SBT to 1.4.2,
+spark:13473369,spark:13386580,0.7609,Deprecate Python 3.7 Support,"Deprecate Python 3.6 in Spark documentation
+Deprecate Python 3.6 in Spark documentation",
+hbase:13368535,hbase:13314406,0.6929,"Offload the compaction job to independent Compaction Server
+The basic idea is add a role ""CompactionServer"" to take the Compaction job. HMaster is responsible for scheduling the compaction job to different CompactionServer.
+[design doc|https://docs.google.com/document/d/1exmhQpQArAgnryLaV78K3260rKm64BHBNzZE4VdTz0c/edit?usp=sharing]
+Suggestions are welcomed. Thanks.","Offload the replication source/sink job to independent Replication Server
+The basic idea is add a role ""ReplicationServer"" to take the replication source/sink job. HMaster is responsible for scheduling the replication job to different ReplicationServer.
+[link Design doc|https://docs.google.com/document/d/16kRPVGctFSf__nC3yaVZmAm3GTxIbHefekKC_rMmTw8/edit?usp=sharing]
+Suggestions are welcomed. Thanks.",
+spark:13556286,spark:13552468,0.7458,Upgrade Netty to 4.1.100.Final,Upgrade Netty to 4.1.99.Final,
+spark:13585771,spark:13581783,1.0,Use R 4.4.1 in `windows` R GitHub Action Windows job,Use R 4.4.0 in `windows` R GitHub Action Windows job,

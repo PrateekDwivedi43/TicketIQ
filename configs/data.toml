@@ -1,0 +1,30 @@
+# Data pipeline configuration. Paths are relative to the repository root.
+
+seed = 42
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+splits_dir = "data/splits"
+report_path = "docs/phase1/data_report.md"
+manifest = "docs/phase0/dataset_manifest.sha256"
+
+[support]
+# Pinned revision: upstream changes cannot silently alter the data.
+base_url = "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets/resolve/ddf1c81a5475992c4fa6752bf1e8b4e31f07bbeb"
+remote_file = "aa_dataset-tickets-multi-lang-5-2-50-version.csv"
+local_file = "tobi_v5.csv"
+language = "en"
+# Cosine similarity (word 1-2 gram TF-IDF) at or above which two tickets share a group.
+# Evidence: see 'Label agreement by similarity' in the data report. The generator wrote
+# paraphrase families, so a high threshold (0.8) left near-copies on both sides.
+near_duplicate_threshold = 0.45
+# Reported for sensitivity analysis only.
+report_thresholds = [0.4, 0.55, 0.7, 0.8]
+
+[incidents]
+base_url = "https://raw.githubusercontent.com/av9ash/gitbugs/eadf2d6794990a1aaa26d0ae15391f29f8969301"
+projects = ["cassandra", "hadoop", "hbase", "spark"]
+# Time split by creation year: <= train_until is train, == val_year is val, later is test.
+train_until = 2022
+val_year = 2023
+# Duplicate pairs whose later ticket is in or before this year are dev; the rest are test.
+pairs_dev_until = 2022

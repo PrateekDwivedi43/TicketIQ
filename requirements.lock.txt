@@ -1,0 +1,21 @@
+# Versions the recorded results were produced with (Python 3.10, Windows).
+joblib==1.5.3
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+threadpoolctl==3.6.0
+tomli==2.4.1
+pytest==8.3.4
+pytest-cov==7.1.0
+ruff==0.16.10
+fastapi==0.115.8
+starlette==0.41.3
+httpx==0.28.1
+nltk==3.9.4
+psycopg==3.3.6
+pydantic==2.13.4
+sqlalchemy==2.0.50
+uvicorn==0.34.0
+mlflow==3.11.1
+psutil==7.2.2

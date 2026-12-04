@@ -1,0 +1,12 @@
+# Training configuration. Paths are relative to the repository root.
+
+seed = 42
+cv_folds = 5
+threads = 2
+processed_dir = "data/processed"
+artifacts_dir = "artifacts"
+docs_dir = "docs"
+
+# Phase 2 gate: the best `queue` model must beat the majority-class macro F1 by this much.
+gate_task = "queue"
+gate_min_gain = 0.20
