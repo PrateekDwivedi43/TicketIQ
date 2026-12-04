@@ -5,7 +5,9 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
+from alembic import command
 from alembic.autogenerate import compare_metadata
+from alembic.config import Config
 from alembic.migration import MigrationContext
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect, select, text
@@ -14,7 +16,7 @@ from sqlalchemy.orm import Session
 from ticketiq.api.app import create_app
 from ticketiq.core.settings import Settings, load_env_file
 from ticketiq.database.check import report
-from ticketiq.database.engine import Database, make_engine, migrate, normalize_url
+from ticketiq.database.engine import MIGRATIONS, Database, make_engine, migrate, normalize_url
 from ticketiq.database.models import Base, Ticket
 
 POSTGRES = os.getenv("TICKETIQ_TEST_DATABASE_URL")
@@ -61,9 +63,26 @@ def test_database_from_before_migrations_keeps_its_rows(database):
         assert [t.subject for t in db.scalars(select(Ticket))] == ["s"]
 
 
+def test_tickets_saved_before_accounts_survive_the_owner_migration(database):
+    with database.engine.begin() as connection:
+        config = Config()
+        config.set_main_option("script_location", str(MIGRATIONS))
+        config.attributes["connection"] = connection
+        command.upgrade(config, "0002")
+        connection.execute(
+            text(
+                "INSERT INTO tickets (track, subject, body, word_count, latency_ms, created_at) "
+                "VALUES ('support', 'old', 'b', 1, 1.0, '2026-01-01 00:00:00')"
+            )
+        )
+    database.ensure_ready()
+    with Session(database.engine) as db:
+        assert [(t.subject, t.owner_id) for t in db.scalars(select(Ticket))] == [("old", None)]
+
+
 def test_every_table_has_row_level_security(database):
     lines = report(database)
-    assert "schema revision: 0002" in lines and "  tickets: 0 rows" in lines
+    assert "schema revision: 0003" in lines and "  tickets: 0 rows" in lines
     if database.engine.dialect.name == "postgresql":
         assert "row level security: on for every table" in lines
 

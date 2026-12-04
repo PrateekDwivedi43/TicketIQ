@@ -71,13 +71,17 @@ model has no test score. Feedback is not fed into training automatically.
 
 ## Security boundaries
 
-There are no user accounts. By default the app is for localhost and stores ticket text as
-entered, including any personal data.
+**Without Supabase settings** there is no sign-in: the app is for localhost and stores ticket
+text as entered. `TICKETIQ_PUBLIC_DEMO=1` makes it safe to expose by switching off storing,
+listing, feedback, statistics and monitoring (403).
 
-`TICKETIQ_PUBLIC_DEMO=1` is for a deployment strangers can reach: storing, listing, feedback,
-statistics and monitoring return 403, and analysis and search share one global rate limit
-(a single visitor can use it up). The release's `serve.py` turns it on by default.
+**With sign-in** ([sign-in.md](sign-in.md)) those need a verified token (401 otherwise) and are
+filtered by user id; another user's ticket is a 404. Isolation is enforced in the application,
+not by database policies. Tokens must be ES256 or RS256; the server holds no signing secret.
+
+In the public demo, analysis, search and saving share one global rate limit (a single visitor
+can use it up). Users are limited to 500 tickets, tickets to 50 feedback entries.
 
 Always on: input length limits, a 256 KB request limit (by declared `Content-Length`), and a
-content security policy on the web app, which inserts data only as text. `/docs` loads
-Swagger UI from a public CDN.
+content security policy on the web app, which inserts data only as text and may call only
+this server and the sign-in service. `/docs` loads Swagger UI from a public CDN.

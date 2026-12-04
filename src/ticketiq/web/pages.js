@@ -91,12 +91,29 @@ export async function modelsPage() {
   return [...title, el("div", { class: "row actions" }, buttons), el("div", { class: "actions" }, detail), search].filter(Boolean);
 }
 
+// Deleting redraws the page; a failure is shown on the button that was pressed.
+async function remove(path, button) {
+  button.disabled = true;
+  try {
+    await api(path, null, "DELETE");
+    window.dispatchEvent(new Event("hashchange"));
+  } catch (error) {
+    button.textContent = error.message;
+  }
+}
+
 export async function ticketsPage() {
   const [tickets, reports] = await Promise.all([api("/tickets?limit=50"), evaluation()]);
   const title = [el("h1", {}, "Saved tickets"), el("p", { class: "lead" }, "Add the correct label as feedback. It is kept apart from the prediction and feeds the agreement figure under Monitoring. It does not retrain anything.")];
   if (!tickets.length) return [...title, card(null, el("p", {}, "No tickets saved yet. ", el("a", { href: "#triage" }, "Analyse and save one.")))];
 
-  return [...title, ...tickets.map((ticket) => {
+  const removeAll = el("button", { type: "button", class: "ghost" }, "Delete all my tickets");
+  removeAll.addEventListener("click", async () => {
+    if (!window.confirm("Delete every ticket you saved, with its feedback? This cannot be undone.")) return;
+    await remove("/tickets", removeAll);
+  });
+
+  return [...title, el("p", { class: "row" }, removeAll), ...tickets.map((ticket) => {
     const rows = ticket.predictions.map((p) => {
       const given = el("span", { class: "small muted" }, ticket.feedback.filter((f) => f.task === p.task).map((f) => f.label).at(-1) ?? "none");
       const labels = reports.tasks?.[p.task]?.test.confusion.labels ?? [p.label];
@@ -115,7 +132,14 @@ export async function ticketsPage() {
     return card(`#${ticket.id} ${ticket.subject || "(no subject)"}`,
       el("div", { class: "small muted" }, `${ticket.track} · ${localTime(ticket.created_at)}`),
       el("details", {}, el("summary", {}, "Show text"), el("p", {}, ticket.body)),
-      table(["Task", "Predicted", "Confidence", "Feedback", "Latest feedback"], rows));
+      table(["Task", "Predicted", "Confidence", "Feedback", "Latest feedback"], rows),
+      el("p", { class: "row actions" }, el("button", {
+        type: "button",
+        class: "chip",
+        onclick: (event) => {
+          if (window.confirm(`Delete ticket #${ticket.id}?`)) remove(`/tickets/${ticket.id}`, event.target);
+        },
+      }, "Delete ticket")));
   })];
 }
 
@@ -162,8 +186,8 @@ export function aboutPage() {
       "The precision of the duplicate flag has not been measured.",
     ])),
     card("Not production-ready", list([
-      "There are no user accounts or access control.",
-      "Ticket text saved in local mode is stored as typed.",
+      "Sign-in, where configured, separates users' saved tickets. There are no roles or organisations.",
+      "Saved ticket text is stored as typed.",
       "One process on one machine; no independent scaling.",
     ])),
   ];

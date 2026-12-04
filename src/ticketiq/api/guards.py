@@ -38,7 +38,16 @@ class RateLimiter:
             return True
 
 
-def add_guards(app: FastAPI) -> None:
+# Responses that can hold a user's own text must not be kept by browsers or proxies.
+PRIVATE_PATHS = ("/tickets", "/stats", "/monitoring", "/me")
+
+
+def add_guards(app: FastAPI, connect_to: str | None = None) -> None:
+    """`connect_to` is the one other origin the web app may call (the sign-in service)."""
+    policy = CONTENT_SECURITY_POLICY
+    if connect_to:
+        policy += f"; connect-src 'self' {connect_to}"
+
     @app.middleware("http")
     async def guard(request: Request, call_next):
         length = request.headers.get("content-length", "0")
@@ -48,8 +57,10 @@ def add_guards(app: FastAPI) -> None:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         path = request.url.path
+        if path.startswith(PRIVATE_PATHS):
+            response.headers["Cache-Control"] = "no-store"
         if path == "/" or path.startswith("/static/"):
-            response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
+            response.headers["Content-Security-Policy"] = policy
             # Revalidate, so a redeployed app is not mixed with cached old files.
             response.headers["Cache-Control"] = "no-cache"
         return response

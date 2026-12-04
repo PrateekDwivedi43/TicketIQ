@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-api = ["alembic", "fastapi", "httpx", "nltk", "psycopg", "pydantic", "sqlalchemy", "uvicorn"]
+api = ["alembic", "cryptography", "pyjwt", "fastapi", "httpx", "nltk", "psycopg", "pydantic", "sqlalchemy", "uvicorn"]
 tracking = ["mlflow"]
 dev = ["pytest", "pytest-cov", "ruff"]
 

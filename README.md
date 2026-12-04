@@ -84,6 +84,9 @@ SQLite is used unless `TICKETIQ_DATABASE_URL` is set, in the environment or in `
 `run.ps1`). To use Supabase, see [docs/supabase.md](docs/supabase.md). Schema changes are
 Alembic migrations, applied automatically.
 
+GitHub sign-in with private per-user tickets is optional: see
+[docs/sign-in.md](docs/sign-in.md).
+
 An optional Streamlit operations view still works:
 `.\.venv-dashboard\Scripts\python.exe -m streamlit run dashboard/app.py`.
 
@@ -129,7 +132,7 @@ python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 - No "Critical" priority is predicted for support; keyword flags only prompt human review.
 - Sentiment (VADER) and duplicate precision are **unevaluated**: they need human labels.
 - No semantic embeddings; search is lexical.
-- The web app has no accounts; only demo mode is meant to be reachable by others.
+- Without sign-in configured there are no accounts; expose only demo mode.
 
 ## Data and attribution
 

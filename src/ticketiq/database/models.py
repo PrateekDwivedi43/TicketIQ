@@ -18,6 +18,8 @@ class Ticket(Base):
     __tablename__ = "tickets"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # The signed-in user who saved it; empty when accounts are not configured.
+    owner_id: Mapped[str | None] = mapped_column(String(36), index=True)
     track: Mapped[str] = mapped_column(String(16), index=True)
     subject: Mapped[str] = mapped_column(String(300))
     body: Mapped[str] = mapped_column(Text)

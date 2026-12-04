@@ -31,10 +31,13 @@ def _indicator(value: float, samples: int) -> dict:
     return {"value": round(value, 4), "level": level(value)}
 
 
-def monitoring_report(db: Session, service: ModelService, window: int = 1000) -> dict:
-    """Indicators over the most recent `window` tickets."""
+def monitoring_report(
+    db: Session, service: ModelService, window: int = 1000, owner: str | None = None
+) -> dict:
+    """Indicators over the owner's most recent `window` tickets."""
     tickets = db.scalars(
         select(Ticket)
+        .where(Ticket.owner_id == owner)
         .options(selectinload(Ticket.predictions), selectinload(Ticket.feedback))
         .order_by(Ticket.id.desc())
         .limit(window)

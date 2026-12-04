@@ -76,14 +76,14 @@ def test_scripts_parse():
 
 def test_local_mode_allows_stored_data(tmp_path):
     with make_client(tmp_path) as client:
-        assert client.get("/config").json() == {"public_demo": False}
+        assert client.get("/config").json() == {"public_demo": False, "accounts": None}
         assert client.get("/tickets").status_code == 200
         assert client.get("/stats").json()["tickets"] == 0
 
 
 def test_public_demo_stores_and_reveals_nothing(tmp_path):
     with make_client(tmp_path, public_demo=True) as client:
-        assert client.get("/config").json() == {"public_demo": True}
+        assert client.get("/config").json() == {"public_demo": True, "accounts": None}
         assert client.post("/tickets", json=TICKET).status_code == 403
         feedback = {"task": "queue", "label": "x"}
         assert client.post("/tickets/1/feedback", json=feedback).status_code == 403

@@ -20,13 +20,17 @@
 Decisions: GitHub sign-in; CSV text classification only; training runs on a worker on the
 owner's laptop, designed to move to a paid worker later.
 
-- [ ] **Step 1** CI, migrations, Supabase database
+- [x] **Step 1** CI, migrations, Supabase database
   - [x] Alembic migrations, row level security, start-up without a database
   - [x] CI workflow, rehearsed on clean Linux
-  - [ ] CI green on GitHub (needs a push)
+  - [x] CI green on GitHub (commit a7e22be)
   - [x] Owner's Supabase project connected: schema 0002, row level security on (2026-12-05)
-  - [ ] A saved ticket survives a restart
+  - [x] A saved ticket survives a restart (owner, Oregon database)
 - [ ] **Step 2** Sign-in and per-user data
+  - [x] Token verification, per-user filtering, deletion, limits; isolation tests
+  - [x] Browser sign-in flow checked against a stand-in sign-in service
+  - [ ] Verified with the owner's Supabase project and GitHub app
+  - [ ] Enabled on the live site
 - [ ] **Step 3** Experiment Lab: upload, leakage check, train, compare, delete
 - [ ] **Step 4** Load test, architecture diagram, resume bullets
 
